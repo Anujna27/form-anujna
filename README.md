@@ -32,11 +32,13 @@ student-registration/
    ```
 3. Open `http://localhost:8000` in your browser.
 
-## Deploying to Free PHP Cloud Hosting
+## Deploying to Render
 
-You can deploy these files to a free PHP-supported host such as **InfinityFree** or **000webhost / Hostinger Free / Render (Docker PHP)**:
+This repository includes a `Dockerfile` and `render.yaml` for deploying the PHP app as a Render web service.
 
-1. Create a free account on a PHP hosting provider (for example, [InfinityFree](https://www.infinityfree.com/)).
-2. Create a new hosting account/subdomain and open the **File Manager** (or connect via FTP).
-3. Upload `index.html`, `process.php`, `style.css`, and `script.js` into the `htdocs/` (or `public_html/`) directory.
-4. Visit the subdomain URL provided by the host (for example, `https://your-site-name.epizy.com/`) to access the live form and test PHP submission.
+1. Push the repository to GitHub.
+2. In Render, choose **New → Blueprint** and connect this repository.
+3. Review the `student-registration` service and choose **Apply** to build and deploy it.
+4. Open the Render URL and submit a test registration.
+
+The form handler displays the submitted details in the response but does not store them. Render's free service may spin down after inactivity, so the first request after a quiet period can take longer.
